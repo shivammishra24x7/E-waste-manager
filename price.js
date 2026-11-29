@@ -67,7 +67,7 @@ function renderGrid() {
                         <span class="p">₹${price.toLocaleString("en-IN")} <small>${unit}</small></span>
                     </div>
                 </div>
-                <button class="audio-btn" onclick="speakRate('${d[1]}', '${price}', '${unit}')" title="बोलकर सुनें">
+                <button class="audio-btn" onclick="speakRate('${d[1]}', '${price}', '${unit}')" title="बोलकर सुनें">🔊
                     <i class="fa-solid fa-volume-high"></i>
                 </button>
             </div>
