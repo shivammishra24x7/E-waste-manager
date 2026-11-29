@@ -1,25 +1,82 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Waste Manager</title>
+    <title>Waste Manager | Kabadiwala Connect</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
         }
-        body {
-            background-color: #f4f6f8;
-            color: #333;
+        html {
             scroll-behavior: smooth;
         }
+        body {
+            background-color: #f4f7f5;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        /* Start Language Modal */
+        .lang-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 16px;
+        }
+        .lang-backdrop.hide {
+            display: none;
+        }
+        .lang-box {
+            background: #ffffff;
+            color: #1f2937;
+            max-width: 380px;
+            width: 100%;
+            padding: 24px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+        .lang-box h2 {
+            color: #1b5e20;
+            font-size: 1.35rem;
+            margin-bottom: 6px;
+        }
+        .lang-box p {
+            font-size: 0.92rem;
+            color: #4b5563;
+            margin-bottom: 18px;
+        }
+        .lang-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .lang-actions button {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #2e7d32;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .lang-actions button:hover {
+            background: #1b5e20;
+        }
+
         /* Header */
         header {
             background-color: #ffffff;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
             position: fixed;
             top: 0;
             left: 0;
@@ -28,120 +85,660 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 50px;
+            padding: 14px 40px;
         }
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #2e7d32;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #1b5e20;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
+        .logo span {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #4b5563;
+            background: #e8f5e9;
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        /* Desktop Nav */
         nav ul {
             display: flex;
             list-style: none;
-            gap: 25px;
+            gap: 26px;
+            align-items: center;
         }
         nav ul li a {
             text-decoration: none;
-            color: #333;
+            color: #1f2937;
             font-weight: 600;
             font-size: 1rem;
-            transition: color 0.3s;
+            transition: color 0.25s;
         }
         nav ul li a:hover {
             color: #2e7d32;
         }
+        .lang-mini-btn {
+            background: #e8f5e9;
+            color: #1b5e20;
+            border: 1px solid #2e7d32;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
 
-        /* Hero Section (Welcome) */
+        /* 3-Line Menu Button (Mobile) */
+        .menu-btn {
+            display: none;
+            background: #e8f5e9;
+            border: 1.5px solid #2e7d32;
+            color: #1b5e20;
+            font-size: 1.4rem;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section */
         .hero {
-            height: 100vh;
+            min-height: 88vh;
+            padding: 110px 20px 60px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1532996122724-e3c3fa4a0d55?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
-            color: white;
-            padding: 0 20px;
+            background: linear-gradient(rgba(10, 35, 15, 0.72), rgba(10, 35, 15, 0.78)),
+                        url('https://images.unsplash.com/photo-1532996122724-e3c3fa4a0d55?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: #ffffff;
+        }
+        .badge {
+            background: rgba(46, 125, 50, 0.9);
+            border: 1px solid #81c784;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
         }
         .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 15px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-size: 3rem;
+            margin-bottom: 14px;
+            line-height: 1.2;
         }
         .hero p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin-bottom: 25px;
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin-bottom: 28px;
+            color: #e5e7eb;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
         .btn {
             background-color: #2e7d32;
             color: white;
-            padding: 12px 30px;
-            border: none;
-            border-radius: 5px;
+            padding: 13px 26px;
+            border-radius: 8px;
             font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
+            font-weight: 700;
             text-decoration: none;
-            transition: background 0.3s;
+            transition: background 0.25s;
         }
         .btn:hover {
             background-color: #1b5e20;
         }
-
-        /* About Us Section */
-        .about-section {
-            padding: 100px 50px;
+        .btn-outline {
             background-color: #ffffff;
+            color: #1b5e20;
+        }
+        .btn-outline:hover {
+            background-color: #e8f5e9;
+        }
+
+        /* Common Section Wrapper */
+        .section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 65px 20px;
+            scroll-margin-top: 65px;
+        }
+        .section-title {
             text-align: center;
-            min-height: 80vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            margin-bottom: 36px;
+        }
+        .section-title h2 {
+            font-size: 2.1rem;
+            color: #1b5e20;
+            margin-bottom: 8px;
+        }
+        .section-title p {
+            color: #4b5563;
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        /* Grid Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border-top: 4px solid #2e7d32;
+        }
+        .card.harm {
+            border-top-color: #dc2626;
+        }
+        .card.scale {
+            border-top-color: #d97706;
+        }
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: #111827;
+        }
+        .card p, .card ul {
+            font-size: 0.96rem;
+            color: #4b5563;
+        }
+        .card ul {
+            padding-left: 18px;
+            margin-top: 8px;
+        }
+        .card ul li {
+            margin-bottom: 6px;
+        }
+
+        /* How Website Works Steps */
+        .works-bg {
+            background-color: #e8f5e9;
+            width: 100%;
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+        .step-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        .step-num {
+            width: 38px;
+            height: 38px;
+            background: #2e7d32;
+            color: #ffffff;
+            border-radius: 50%;
+            display: inline-flex;
             align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-bottom: 12px;
         }
-        .about-section h2 {
-            font-size: 2.5rem;
-            color: #2e7d32;
-            margin-bottom: 20px;
-        }
-        .about-section p {
-            max-width: 800px;
+        .step-card h3 {
             font-size: 1.1rem;
-            line-height: 1.6;
-            color: #555;
+            margin-bottom: 8px;
+            color: #1b5e20;
+        }
+        .step-card p {
+            font-size: 0.93rem;
+            color: #4b5563;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+        .team-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+        }
+        .avatar {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #e8f5e9;
+            color: #1b5e20;
+            font-weight: 800;
+            font-size: 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .team-card h4 {
+            font-size: 1.05rem;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+        .team-card span {
+            font-size: 0.85rem;
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: #1b5e20;
+            color: #e8f5e9;
+            text-align: center;
+            padding: 22px 16px;
+            font-size: 0.92rem;
+        }
+
+        /* Mobile Screen Rules */
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 18px;
+            }
+            .logo {
+                font-size: 1.15rem;
+            }
+            .logo span {
+                display: none;
+            }
+            .menu-btn {
+                display: flex;
+            }
+            nav {
+                position: absolute;
+                top: 66px;
+                right: 18px;
+                background: #ffffff;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+                border: 1px solid #e5e7eb;
+                width: 220px;
+                display: none;
+                overflow: hidden;
+            }
+            nav.open {
+                display: block;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+                align-items: stretch;
+            }
+            nav ul li {
+                border-bottom: 1px solid #f3f4f6;
+            }
+            nav ul li:last-child {
+                border-bottom: none;
+            }
+            nav ul li a, .lang-mini-btn {
+                display: block;
+                width: 100%;
+                text-align: left;
+                padding: 13px 18px;
+                font-size: 1rem;
+                border: none;
+                border-radius: 0;
+                background: transparent;
+            }
+
+            .hero {
+                min-height: 78vh;
+                padding-top: 95px;
+            }
+            .hero h1 {
+                font-size: 1.95rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .section {
+                padding: 45px 16px;
+            }
+            .section-title h2 {
+                font-size: 1.65rem;
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- Start Language Popup -->
+    <div id="langModal" class="lang-backdrop">
+        <div class="lang-box">
+            <h2>Choose Language / भाषा चुनें</h2>
+            <p>Select your preferred language to continue</p>
+            <div class="lang-actions">
+                <button onclick="setLanguage('en')">English</button>
+                <button onclick="setLanguage('hi')">हिंदी (Hindi)</button>
+                <button onclick="setLanguage('mr')">मराठी (Marathi)</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Header -->
     <header>
-        <div class="logo">♻ Waste Manager</div>
-        <nav>
+        <div class="logo">♻ Waste Manager <span>Kabadiwala Connect</span></div>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+        <nav id="navMenu">
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="price.html">Price</a></li>
-                <li><a href="loginpage.html" >Login</a></li>
-                <li><a href="#about">About Us</a></li>
+                <li><a href="#home" onclick="closeMenu()">Home</a></li>
+                <li><a href="price.html" onclick="closeMenu()">Price</a></li>
+                <li><a href="loginpage.html" onclick="closeMenu()">Login</a></li>
+                <li><a href="#about" onclick="closeMenu()">About Us</a></li>
+                <li><button class="lang-mini-btn" onclick="openLangModal(); closeMenu();">🌐 Language</button></li>
             </ul>
         </nav>
     </header>
 
-    <!-- Hero / Home Section -->
+    <!-- Hero Section -->
     <section id="home" class="hero">
-        <h1>Welcome to Waste Manager</h1>
-        <p>Aapke kachre aur e-waste ko sahi tareeqe se prabandhit karne aur behtar daam paane ka aasaan madhyam.</p>
-        <a href="#about" class="btn">Aur Jaanein</a>
+        <div class="badge" data-i18n="badge">Bringing Informal Collectors into the Formal Recycling Chain</div>
+        <h1 data-i18n="heroTitle">Welcome to Waste Manager</h1>
+        <p data-i18n="heroDesc">A simple, transparent, and safe digital platform connecting local scrap collectors directly with authorized e-waste recyclers for fair prices.</p>
+        <div class="hero-btns">
+            <a href="price.html" class="btn" data-i18n="btnPrice">Check Today's Prices</a>
+            <a href="#about" class="btn btn-outline" data-i18n="btnAbout">About Us & E-Waste</a>
+        </div>
     </section>
 
-    <!-- About Us Section (Scroll target) -->
-    <section id="about" class="about-section">
-        <h2>About Us</h2>
-        <p>
-            Waste Manager ek aisi platform hai jo informal scrap collectors aur authorized recycling units ke beech ek digital pul (bridge) ka kaam karti hai. Humara uddeshya kachre ko surakshit aur transparent tarike se sahi jagah pahunchana hai taaki paryavaran (environment) ko bachaya ja sake aur collectors ko unki mehnat ka sahi aur uchit daam mil sake.
-        </p>
+    <!-- About Us Section -->
+    <section id="about" class="section">
+        <div class="section-title">
+            <h2 data-i18n="aboutTitle">Understanding E-Waste & Our Solution</h2>
+            <p data-i18n="aboutSub">Waste Manager acts as a digital bridge between informal scrap collectors and authorized recycling facilities.</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">💻</div>
+                <h3 data-i18n="c1Title">1. What is E-Waste?</h3>
+                <p data-i18n="c1Desc">Discarded or end-of-life electrical and electronic devices are known as E-Waste. Common examples include:</p>
+                <ul>
+                    <li data-i18n="c1Li1">Old Mobile Phones, Laptops, CPUs, and Monitors</li>
+                    <li data-i18n="c1Li2">Printed Circuit Boards (PCBs), Chargers, and Copper Cables</li>
+                    <li data-i18n="c1Li3">Lithium-ion Batteries, CRT TVs, and Home Appliances</li>
+                </ul>
+            </div>
+
+            <div class="card harm">
+                <div class="card-icon">⚠️</div>
+                <h3 data-i18n="c2Title">2. Scale of Generation & Harm</h3>
+                <p data-i18n="c2Desc">Millions of tonnes of e-waste are generated every year, and most of it enters the informal sector:</p>
+                <ul>
+                    <li data-i18n="c2Li1">Unsafe Practices: Open-air cable burning and acid leaching of circuit boards.</li>
+                    <li data-i18n="c2Li2">Health & Pollution Harm: Releases toxic fumes, pollutes soil and groundwater, and endangers workers.</li>
+                    <li data-i18n="c2Li3">Resource Loss: Valuable materials like Lithium, Cobalt, Gold, and Rare-earth metals are lost.</li>
+                </ul>
+            </div>
+
+            <div class="card scale">
+                <div class="card-icon">🌱</div>
+                <h3 data-i18n="c3Title">3. Our Platform Solution</h3>
+                <p data-i18n="c3Desc">We make formal recycling profitable, easy, and accessible without creating compliance burdens:</p>
+                <ul>
+                    <li data-i18n="c3Li1">Fair Price Discovery: Live and transparent market rates with voice-assisted support.</li>
+                    <li data-i18n="c3Li2">Authorized Recyclers: Direct connection to verified, EPR-compliant recycling units.</li>
+                    <li data-i18n="c3Li3">Traceable Handovers: Digital handover records and clear earnings history.</li>
+                </ul>
+            </div>
+        </div>
     </section>
 
+    <!-- How Website Works -->
+    <section class="works-bg">
+        <div class="section">
+            <div class="section-title">
+                <h2 data-i18n="worksTitle">How Our Website Works</h2>
+                <p data-i18n="worksSub">Sell your scrap and e-waste safely at fair rates in four simple steps</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <h3 data-i18n="s1Title">Check Material Rates</h3>
+                    <p data-i18n="s1Desc">Open the Price page, select your city, and check live rates for Copper, PCBs, Batteries, or Appliances.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h3 data-i18n="s2Title">Book Pickup or Lot</h3>
+                    <p data-i18n="s2Desc">Enter your name, phone number, locality, and material category to submit a pickup request.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <h3 data-i18n="s3Title">Verified Handover</h3>
+                    <p data-i18n="s3Desc">A nearby authorized recycler or partner collector verifies the weight and completes handover.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">4</div>
+                    <h3 data-i18n="s4Title">Instant Payment & Record</h3>
+                    <p data-i18n="s4Desc">Receive payment via Cash or UPI and keep a clear digital record of every transaction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Team Members -->
+    <section class="section">
+        <div class="section-title">
+            <h2 data-i18n="teamTitle">Our Team Members</h2>
+            <p data-i18n="teamSub">Team CodeHeads • Anand International College of Engineering, Jaipur</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="avatar">SM</div>
+                <h4>Shivam Mishra</h4>
+                <span>Frontend & Platform Lead</span>
+            </div>
+            <div class="team-card">
+                <div class="avatar">MP</div>
+                <h4>Mihir Pareek</h4>
+                <span>Team Member</span>
+            </div>
+            <div class="team-card">
+                <div class="avatar">AS</div>
+                <h4>Aditya Sharma</h4>
+                <span>Team Member</span>
+            </div>
+            <div class="team-card">
+                <div class="avatar">AR</div>
+                <h4>Aditya Singh Rajput</h4>
+                <span>Team Member</span>
+            </div>
+            <div class="team-card">
+                <div class="avatar">RS</div>
+                <h4>Rajesh Sharma</h4>
+                <span>Team Member</span>
+            </div>
+            <div class="team-card">
+                <div class="avatar">SP</div>
+                <h4>Shobhit Pareek</h4>
+                <span>Team Member</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 Waste Manager (Kabadiwala Connect) • Bringing Informal Collectors into the Formal Recycling Chain
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const navMenu = document.getElementById("navMenu");
+        const langModal = document.getElementById("langModal");
+
+        menuBtn.addEventListener("click", () => {
+            navMenu.classList.toggle("open");
+        });
+
+        function closeMenu() {
+            navMenu.classList.remove("open");
+        }
+
+        function openLangModal() {
+            langModal.classList.remove("hide");
+        }
+
+        const translations = {
+            en: {
+                badge: "Bringing Informal Collectors into the Formal Recycling Chain",
+                heroTitle: "Welcome to Waste Manager",
+                heroDesc: "A simple, transparent, and safe digital platform connecting local scrap collectors directly with authorized e-waste recyclers for fair prices.",
+                btnPrice: "Check Today's Prices",
+                btnAbout: "About Us & E-Waste",
+                aboutTitle: "Understanding E-Waste & Our Solution",
+                aboutSub: "Waste Manager acts as a digital bridge between informal scrap collectors and authorized recycling facilities.",
+                c1Title: "1. What is E-Waste?",
+                c1Desc: "Discarded or end-of-life electrical and electronic devices are known as E-Waste. Common examples include:",
+                c1Li1: "Old Mobile Phones, Laptops, CPUs, and Monitors",
+                c1Li2: "Printed Circuit Boards (PCBs), Chargers, and Copper Cables",
+                c1Li3: "Lithium-ion Batteries, CRT TVs, and Home Appliances",
+                c2Title: "2. Scale of Generation & Harm",
+                c2Desc: "Millions of tonnes of e-waste are generated every year, and most of it enters the informal sector:",
+                c2Li1: "Unsafe Practices: Open-air cable burning and acid leaching of circuit boards.",
+                c2Li2: "Health & Pollution Harm: Releases toxic fumes, pollutes soil and groundwater, and endangers workers.",
+                c2Li3: "Resource Loss: Valuable materials like Lithium, Cobalt, Gold, and Rare-earth metals are lost.",
+                c3Title: "3. Our Platform Solution",
+                c3Desc: "We make formal recycling profitable, easy, and accessible without creating compliance burdens:",
+                c3Li1: "Fair Price Discovery: Live and transparent market rates with voice-assisted support.",
+                c3Li2: "Authorized Recyclers: Direct connection to verified, EPR-compliant recycling units.",
+                c3Li3: "Traceable Handovers: Digital handover records and clear earnings history.",
+                worksTitle: "How Our Website Works",
+                worksSub: "Sell your scrap and e-waste safely at fair rates in four simple steps",
+                s1Title: "Check Material Rates",
+                s1Desc: "Open the Price page, select your city, and check live rates for Copper, PCBs, Batteries, or Appliances.",
+                s2Title: "Book Pickup or Lot",
+                s2Desc: "Enter your name, phone number, locality, and material category to submit a pickup request.",
+                s3Title: "Verified Handover",
+                s3Desc: "A nearby authorized recycler or partner collector verifies the weight and completes handover.",
+                s4Title: "Instant Payment & Record",
+                s4Desc: "Receive payment via Cash or UPI and keep a clear digital record of every transaction.",
+                teamTitle: "Our Team Members",
+                teamSub: "Team CodeHeads • Anand International College of Engineering, Jaipur"
+            },
+            hi: {
+                badge: "अनौपचारिक संकलकों को औपचारिक रीसाइक्लिंग श्रृंखला से जोड़ना",
+                heroTitle: "वेस्ट मैनेजर में आपका स्वागत है",
+                heroDesc: "कबाड़ संकलकों को अधिकृत ई-वेस्ट रीसायकलर्स से सीधे जोड़ने वाला सरल, पारदर्शी और सुरक्षित डिजिटल मंच।",
+                btnPrice: "आज के भाव देखें",
+                btnAbout: "हमारे बारे में और ई-वेस्ट",
+                aboutTitle: "ई-वेस्ट को समझें और हमारा समाधान",
+                aboutSub: "वेस्ट मैनेजर कबाड़ संकलकों और अधिकृत रीसाइक्लिंग केंद्रों के बीच एक डिजिटल माध्यम है।",
+                c1Title: "1. ई-वेस्ट क्या है?",
+                c1Desc: "खराब या अनुपयोगी इलेक्ट्रॉनिक और इलेक्ट्रिकल उपकरणों को ई-वेस्ट कहते हैं। जैसे:",
+                c1Li1: "पुराने मोबाइल, लैपटॉप, सीपीयू और मॉनिटर",
+                c1Li2: "प्रिंटेड सर्किट बोर्ड (PCB), चार्जर और कॉपर केबल",
+                c1Li3: "लिथियम-आयन बैटरी, सीआरटी टीवी और घरेलू उपकरण",
+                c2Title: "2. उत्पादन मात्रा और नुकसान",
+                c2Desc: "हर साल लाखों टन ई-वेस्ट बनता है और अधिकतर हिस्सा अनौपचारिक क्षेत्र में जाता है:",
+                c2Li1: "गलत तरीके: खुले में तार जलाना और एसिड से सर्किट बोर्ड साफ करना।",
+                c2Li2: "सेहत और प्रदूषण का खतरा: जहरीला धुआं, मिट्टी व पानी का प्रदूषण और कामगारों की सेहत को नुकसान।",
+                c2Li3: "संसाधनों का नुकसान: लिथियम, कोबाल्ट, सोना और अन्य कीमती धातुएं नष्ट हो जाती हैं।",
+                c3Title: "3. हमारा समाधान",
+                c3Desc: "हम बिना किसी जटिलता के सुरक्षित और लाभदायक रीसाइक्लिंग को आसान बनाते हैं:",
+                c3Li1: "उचित भाव की जानकारी: पारदर्शी दरें और बोलकर सुनने की सुविधा।",
+                c3Li2: "अधिकृत रीसायकलर: प्रमाणित ईपीआर रीसायकलर्स से सीधा संपर्क।",
+                c3Li3: "स्पष्ट रिकॉर्ड: डिजिटल हैंडओवर और कमाई का आसान हिसाब।",
+                worksTitle: "हमारी वेबसाइट कैसे काम करती है",
+                worksSub: "चार आसान चरणों में अपना स्क्रैप और ई-वेस्ट सही दाम पर बेचें",
+                s1Title: "भाव देखें",
+                s1Desc: "प्राइस पेज खोलें, अपना शहर चुनें और तांबा, पीसीबी, बैटरी या उपकरणों के भाव देखें।",
+                s2Title: "पिकअप बुक करें",
+                s2Desc: "नाम, फोन नंबर, क्षेत्र और सामान की श्रेणी भरकर पिकअप अनुरोध भेजें।",
+                s3Title: "सत्यापित हैंडओवर",
+                s3Desc: "नजदीकी अधिकृत रीसायकलर या पार्टनर वजन की पुष्टि कर सुरक्षित हैंडओवर पूरा करता है।",
+                s4Title: "तुरंत भुगतान और रिकॉर्ड",
+                s4Desc: "नकद या यूपीआई से भुगतान पाएं और हर लेनदेन का डिजिटल रिकॉर्ड रखें।",
+                teamTitle: "हमारी टीम के सदस्य",
+                teamSub: "टीम कोडहेड्स • आनंद इंटरनेशनल कॉलेज ऑफ इंजीनियरिंग, जयपुर"
+            },
+            mr: {
+                badge: "अनौपचारिक संकलकांना अधिकृत रिसायकलिंग साखळीशी जोडणे",
+                heroTitle: "वेस्ट मॅनेजरमध्ये तुमचे स्वागत आहे",
+                heroDesc: "भंगार गोळा करणाऱ्यांना अधिकृत ई-वेस्ट रिसायकलर्सशी थेट जोडणारे सोपे, पारदर्शक आणि सुरक्षित डिजिटल व्यासपीठ.",
+                btnPrice: "आजचे दर पहा",
+                btnAbout: "आमच्याबद्दल आणि ई-वेस्ट",
+                aboutTitle: "ई-वेस्ट समजून घ्या आणि आमचा उपाय",
+                aboutSub: "वेस्ट मॅनेजर भंगार संकलक आणि अधिकृत रिसायकलिंग केंद्रांमधील डिजिटल दुवा आहे.",
+                c1Title: "1. ई-वेस्ट म्हणजे काय?",
+                c1Desc: "जुने किंवा नादुरुस्त इलेक्ट्रॉनिक आणि इलेक्ट्रिकल उपकरणे म्हणजे ई-वेस्ट. उदाहरणे:",
+                c1Li1: "जुने मोबाईल, लॅपटॉप, सीपीयू आणि मॉनिटर्स",
+                c1Li2: "प्रिंटेड सर्किट बोर्ड (PCB), चार्जर्स आणि तांब्याच्या केबल्स",
+                c1Li3: "लिथियम-आयन बॅटरीज, सीआरटी टीव्ही आणि घरगुती उपकरणे",
+                c2Title: "2. निर्मितीचे प्रमाण आणि धोके",
+                c2Desc: "दरवर्षी लाखो टन ई-वेस्ट तयार होतो आणि बहुतांश भाग अनौपचारिक क्षेत्रात जातो:",
+                c2Li1: "चुकीच्या पद्धती: मोकळ्या हवेत तारा जाळणे आणि ॲसिड वापरणे.",
+                c2Li2: "आरोग्य व प्रदूषण: विषारी धूर, माती व पाण्याचे प्रदूषण आणि कामगारांच्या आरोग्यास धोका.",
+                c2Li3: "संपत्तीचे नुकसान: लिथियम, कोबाल्ट, सोने आणि इतर मौल्यवान धातू वाया जातात.",
+                c3Title: "3. आमचा उपाय",
+                c3Desc: "कोणत्याही गुंतागुंतीशिवाय सुरक्षित आणि फायदेशीर रिसायकलिंग आम्ही सोपे करतो:",
+                c3Li1: "योग्य दरांची माहिती: पारदर्शक भाव आणि आवाज ऐकण्याची सुविधा.",
+                c3Li2: "अधिकृत रिसायकलर्स: प्रमाणित ईपीआर रिसायकलर्सशी थेट संपर्क.",
+                c3Li3: "नोंद व व्यवहार: डिजिटल हँडओव्हर आणि कमाईचा स्पष्ट हिशेब.",
+                worksTitle: "आमची वेबसाइट कशी काम करते",
+                worksSub: "चार सोप्या टप्प्यांत तुमचा भंगार आणि ई-वेस्ट योग्य दरात विका",
+                s1Title: "दर तपासा",
+                s1Desc: "प्राइस पेज उघडा, तुमचे शहर निवडा आणि तांबे, पीसीबी, बॅटरी किंवा उपकरणांचे दर पहा.",
+                s2Title: "पिकअप बुक करा",
+                s2Desc: "नाव, फोन नंबर, परिसर आणि वस्तूचा प्रकार भरून पिकअप विनंती पाठवा.",
+                s3Title: "पडताळणी व हँडओव्हर",
+                s3Desc: "जवळचा अधिकृत रिसायकलर किंवा भागीदार वजनाची खात्री करून हँडओव्हर पूर्ण करतो.",
+                s4Title: "त्वरित पेमेंट आणि नोंद",
+                s4Desc: "रोख किंवा यूपीआयद्वारे पेमेंट मिळवा आणि प्रत्येक व्यवहाराची डिजिटल नोंद ठेवा.",
+                teamTitle: "आमचे टीम सदस्य",
+                teamSub: "टीम कोडहेड्स • आनंद इंटरनॅशनल कॉलेज ऑफ इंजिनिअरिंग, जयपूर"
+            }
+        };
+
+        function applyLanguage(lang) {
+            const dict = translations[lang] || translations.en;
+            document.querySelectorAll("[data-i18n]").forEach((el) => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) el.textContent = dict[key];
+            });
+            document.documentElement.lang = lang;
+        }
+
+        function setLanguage(lang) {
+            localStorage.setItem("wm_lang", lang);
+            applyLanguage(lang);
+            langModal.classList.add("hide");
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const savedLang = localStorage.getItem("wm_lang");
+            if (savedLang) {
+                applyLanguage(savedLang);
+                langModal.classList.add("hide");
+            }
+        });
+    </script>
 </body>
 </html>
